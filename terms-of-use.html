@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Yeedo Terms of Use">
   <title>Terms of Use | Yeedo</title>
@@ -19,8 +19,13 @@
       --max-width: 820px;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      min-height: 100%;
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(56px + env(safe-area-inset-top));
+    }
     body {
+      min-height: 100%;
       margin: 0;
       background: var(--bg);
       color: var(--text);
@@ -31,6 +36,56 @@
     }
     a { color: var(--accent); text-underline-offset: 0.18em; }
     a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .app-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) 48px;
+      align-items: end;
+      min-height: calc(56px + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) 8px 0;
+      background: rgba(23, 51, 46, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: saturate(150%) blur(16px);
+      -webkit-backdrop-filter: saturate(150%) blur(16px);
+    }
+    .app-nav__back {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 56px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #ffffff;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .app-nav__back:active { opacity: 0.62; }
+    .app-nav__back:focus-visible {
+      outline: 3px solid #66d0bb;
+      outline-offset: -5px;
+    }
+    .app-nav__chevron {
+      width: 13px;
+      height: 13px;
+      border-left: 2.5px solid currentColor;
+      border-bottom: 2.5px solid currentColor;
+      transform: rotate(45deg);
+    }
+    .app-nav__title {
+      align-self: center;
+      overflow: hidden;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 650;
+      line-height: 1.2;
+      text-align: center;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     header { background: #17332e; color: #ffffff; padding: 52px 20px 44px; }
     header > div, main, footer > div { width: min(100%, var(--max-width)); margin: 0 auto; }
     .brand { margin: 0 0 18px; font-size: 15px; font-weight: 700; }
@@ -79,13 +134,21 @@
       header { background: none; color: #000; padding: 0 0 20px; }
       header .effective { color: #333; }
       main { width: 100%; padding: 0; }
-      nav { display: none; }
+      .app-nav, nav { display: none; }
       .summary, section { border: 0; padding: 0; break-inside: avoid; }
       a { color: #000; text-decoration: none; }
     }
   </style>
 </head>
 <body>
+  <div class="app-nav" role="navigation" aria-label="Page navigation">
+    <button class="app-nav__back" type="button" aria-label="Back" onclick="requestAppBack()">
+      <span class="app-nav__chevron" aria-hidden="true">&#8203;</span>
+    </button>
+    <div class="app-nav__title">Terms of Use</div>
+    <span aria-hidden="true">&#8203;</span>
+  </div>
+
   <header>
     <div>
       <p class="brand">YEEDO</p>
@@ -339,5 +402,17 @@
   </main>
 
   <footer><div>&copy; 2026 Yeedo. All rights reserved.</div></footer>
+  <script>
+    function requestAppBack() {
+      const handler = window.webkit?.messageHandlers?.webGoBack;
+      if (handler && typeof handler.postMessage === "function") {
+        handler.postMessage({ source: "legal-navigation" });
+        return;
+      }
+      if (window.history.length > 1) {
+        window.history.back();
+      }
+    }
+  </script>
 </body>
 </html>
