@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Yeedo brings discovery, Circles, messaging, and realtime discussions into one focused community app for iPhone.">
+  <meta property="og:title" content="Yeedo">
+  <meta property="og:description" content="Discover people, join Circles, and stay connected through messages and realtime discussions.">
+  <meta property="og:image" content="https://pianxian.github.io/YeedoWeb/assets/yeedo-app-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pianxian.github.io/YeedoWeb/">
+  <title>Yeedo</title>
+  <link rel="icon" type="image/png" href="assets/yeedo-app-icon.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ink: #10211e;
+      --muted: #586661;
+      --paper: #f7f9f8;
+      --surface: #ffffff;
+      --line: #d7dfdc;
+      --deep: #071b18;
+      --deep-soft: #12352f;
+      --teal: #18a68f;
+      --cyan: #29d8c2;
+      --coral: #ff7357;
+      --blue: #347ef2;
+      --content: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      letter-spacing: 0;
+    }
+    a { color: inherit; text-underline-offset: 0.22em; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 4px;
+    }
+    img { display: block; max-width: 100%; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      min-height: calc(72px + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) 24px 0;
+      background: rgba(247, 249, 248, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: saturate(150%) blur(18px);
+      -webkit-backdrop-filter: saturate(150%) blur(18px);
+    }
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(100%, var(--content));
+      min-height: 72px;
+      margin: 0 auto;
+      gap: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-size: 21px;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 15px;
+      font-weight: 650;
+    }
+    .site-nav a { text-decoration: none; }
+    .site-nav a:hover { color: var(--teal); }
+    .site-nav__legal {
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      min-height: min(720px, calc(100svh - 120px));
+      overflow: hidden;
+      background: var(--deep);
+      color: #ffffff;
+    }
+    .hero__inner {
+      position: relative;
+      z-index: 2;
+      width: min(100%, var(--content));
+      margin: 0 auto;
+      padding: 88px 24px 96px;
+    }
+    .hero__copy { width: min(100%, 610px); }
+    .hero__eyebrow {
+      margin: 0 0 18px;
+      color: var(--cyan);
+      font-size: 15px;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 88px;
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+    .hero__lead {
+      max-width: 570px;
+      margin: 28px 0 0;
+      color: #d9e7e3;
+      font-size: 23px;
+      line-height: 1.45;
+    }
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 34px;
+    }
+    .primary-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 6px;
+      background: var(--cyan);
+      color: #06201c;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .hero__platform {
+      color: #a9bdb8;
+      font-size: 15px;
+      font-weight: 650;
+    }
+    .hero__mark {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      right: max(24px, calc((100vw - var(--content)) / 2 - 70px));
+      width: 610px;
+      height: 610px;
+      border-radius: 22%;
+      transform: translateY(-50%);
+      object-fit: contain;
+      opacity: 0.96;
+      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.28);
+    }
+
+    .intro-band {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .intro-band__inner {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
+      align-items: center;
+      width: min(100%, var(--content));
+      margin: 0 auto;
+      padding: 96px 24px;
+      gap: 92px;
+    }
+    .device-stage {
+      position: relative;
+      justify-self: center;
+      width: 326px;
+      padding: 12px;
+      border: 1px solid #223b36;
+      border-radius: 42px;
+      background: #071412;
+      box-shadow: 0 24px 70px rgba(17, 44, 38, 0.2);
+    }
+    .device-stage::before {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      width: 86px;
+      height: 24px;
+      border-radius: 14px;
+      background: #06100f;
+      content: "";
+      transform: translateX(-50%);
+    }
+    .device-stage img {
+      width: 100%;
+      border-radius: 31px;
+    }
+    .section-kicker {
+      margin: 0 0 14px;
+      color: var(--teal);
+      font-size: 14px;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+    .section-title {
+      max-width: 690px;
+      margin: 0;
+      font-size: 46px;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+    .section-copy {
+      max-width: 650px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 19px;
+    }
+    .signal-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: 36px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+    }
+    .signal-list li {
+      min-height: 94px;
+      padding: 18px 18px 18px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .signal-list li:nth-child(odd) { border-right: 1px solid var(--line); }
+    .signal-list li:nth-child(even) { padding-left: 18px; }
+    .signal-list strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+      font-size: 17px;
+    }
+
+    .capabilities {
+      width: min(100%, var(--content));
+      margin: 0 auto;
+      padding: 96px 24px 104px;
+    }
+    .capability-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 52px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .capability {
+      min-height: 250px;
+      padding: 30px 24px 34px;
+      border-right: 1px solid var(--line);
+    }
+    .capability:first-child { padding-left: 0; }
+    .capability:last-child { padding-right: 0; border-right: 0; }
+    .capability__index {
+      display: block;
+      margin-bottom: 38px;
+      color: var(--coral);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .capability h3 { margin: 0 0 12px; font-size: 22px; }
+    .capability p { margin: 0; color: var(--muted); font-size: 16px; }
+
+    .realtime-band {
+      background: #152439;
+      color: #ffffff;
+    }
+    .realtime-band__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 0.78fr);
+      width: min(100%, var(--content));
+      margin: 0 auto;
+      padding: 88px 24px;
+      gap: 90px;
+    }
+    .realtime-band .section-kicker { color: #78a8ff; }
+    .realtime-band .section-copy { color: #c8d3e3; }
+    .realtime-notes {
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      list-style: none;
+    }
+    .realtime-notes li {
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      color: #dce5f2;
+    }
+
+    .trust-band {
+      width: min(100%, var(--content));
+      margin: 0 auto;
+      padding: 88px 24px;
+    }
+    .trust-band__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: start;
+      gap: 100px;
+    }
+    .trust-points {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+    .trust-point {
+      display: grid;
+      grid-template-columns: 12px 1fr;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .trust-point__mark {
+      width: 12px;
+      height: 12px;
+      margin-top: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+    .trust-point:nth-child(2) .trust-point__mark { background: var(--coral); }
+    .trust-point:nth-child(3) .trust-point__mark { background: var(--blue); }
+    .trust-point strong { display: block; margin-bottom: 5px; }
+    .trust-point p { margin: 0; color: var(--muted); }
+
+    .site-footer {
+      padding: 44px 24px calc(44px + env(safe-area-inset-bottom));
+      background: var(--deep);
+      color: #c9d8d4;
+    }
+    .site-footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(100%, var(--content));
+      margin: 0 auto;
+      gap: 28px;
+    }
+    .footer-brand { color: #ffffff; font-size: 22px; font-weight: 780; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; }
+    .footer-links a:hover { color: var(--cyan); }
+
+    @media (max-width: 900px) {
+      .site-nav a:not(.site-nav__legal) { display: none; }
+      .hero__mark { right: -150px; width: 520px; height: 520px; opacity: 0.76; }
+      .hero__copy { width: 58%; }
+      .intro-band__inner { gap: 56px; }
+      .capability-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .capability { border-bottom: 1px solid var(--line); }
+      .capability:nth-child(2) { border-right: 0; }
+      .capability:nth-child(3) { padding-left: 0; }
+      .capability:nth-child(3), .capability:nth-child(4) { border-bottom: 0; }
+    }
+
+    @media (max-width: 680px) {
+      body { font-size: 16px; }
+      .site-header { padding-left: 18px; padding-right: 18px; }
+      .site-header__inner { min-height: 64px; }
+      .site-header { min-height: calc(64px + env(safe-area-inset-top)); }
+      .site-nav { gap: 12px; }
+      .site-nav__legal { padding: 8px 10px; }
+      .hero {
+        align-items: flex-start;
+        min-height: calc(100svh - 112px);
+      }
+      .hero__inner { padding: 56px 20px 300px; }
+      .hero__copy { width: 100%; }
+      .hero h1 { font-size: 58px; }
+      .hero__lead { margin-top: 20px; font-size: 19px; }
+      .hero__actions { margin-top: 26px; }
+      .hero__mark {
+        top: auto;
+        right: calc((100vw - 300px) / 2);
+        bottom: 24px;
+        width: 300px;
+        height: 300px;
+        transform: none;
+        opacity: 0.96;
+      }
+      .intro-band__inner {
+        grid-template-columns: 1fr;
+        padding: 72px 20px;
+        gap: 58px;
+      }
+      .device-stage { width: min(100%, 306px); }
+      .section-title { font-size: 35px; }
+      .section-copy { font-size: 17px; }
+      .signal-list { grid-template-columns: 1fr; }
+      .signal-list li, .signal-list li:nth-child(even) { padding: 16px 0; border-right: 0; }
+      .capabilities { padding: 72px 20px 80px; }
+      .capability-grid { grid-template-columns: 1fr; margin-top: 38px; }
+      .capability,
+      .capability:first-child,
+      .capability:nth-child(3),
+      .capability:last-child {
+        min-height: 0;
+        padding: 26px 0 30px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .capability:last-child { border-bottom: 0; }
+      .capability__index { margin-bottom: 20px; }
+      .realtime-band__inner,
+      .trust-band__inner {
+        grid-template-columns: 1fr;
+        padding: 72px 20px;
+        gap: 48px;
+      }
+      .trust-band { padding: 0; }
+      .site-footer { padding-left: 20px; padding-right: 20px; }
+      .site-footer__inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #f1f6f4;
+        --muted: #abbab5;
+        --paper: #0d1412;
+        --surface: #151d1a;
+        --line: #34423d;
+        --teal: #5bd6c0;
+      }
+      .site-header { background: rgba(13, 20, 18, 0.94); }
+      .site-nav__legal { background: #18231f; }
+      .device-stage { border-color: #50635c; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#top" aria-label="Yeedo home">
+        <img src="assets/yeedo-app-icon.png" alt="">
+        <span>Yeedo</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#experience">Experience</a>
+        <a href="#features">Features</a>
+        <a href="#safety">Safety</a>
+        <a class="site-nav__legal" href="privacy-policy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="hero__eyebrow">Community, with room to be yourself</p>
+          <h1 id="hero-title">Yeedo</h1>
+          <p class="hero__lead">Discover people, join Circles, and keep conversations moving through messages and focused realtime discussions.</p>
+          <div class="hero__actions">
+            <a class="primary-link" href="#experience">Explore Yeedo</a>
+            <span class="hero__platform">Designed for iPhone</span>
+          </div>
+        </div>
+      </div>
+      <img class="hero__mark" src="assets/yeedo-app-icon.png" alt="Yeedo app icon">
+    </section>
+
+    <section class="intro-band" id="experience" aria-labelledby="experience-title">
+      <div class="intro-band__inner">
+        <figure class="device-stage">
+          <img src="assets/yeedo-discover.jpg" alt="Yeedo Discover screen showing people and popular Circles">
+        </figure>
+        <div>
+          <p class="section-kicker">A calmer way to discover</p>
+          <h2 class="section-title" id="experience-title">People and communities, before noise.</h2>
+          <p class="section-copy">Yeedo puts useful discovery first. Meet people with shared interests, explore active Circles, and move into conversation when there is something worth saying.</p>
+          <ul class="signal-list">
+            <li><strong>People</strong>Find profiles through a focused discovery flow.</li>
+            <li><strong>Circles</strong>Join communities built around shared interests.</li>
+            <li><strong>Messages</strong>Keep direct and Circle conversations together.</li>
+            <li><strong>Profile</strong>Express interests, identity, and contributions.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="capabilities" id="features" aria-labelledby="features-title">
+      <p class="section-kicker">What Yeedo is for</p>
+      <h2 class="section-title" id="features-title">Four connected parts. One clear experience.</h2>
+      <div class="capability-grid">
+        <article class="capability">
+          <span class="capability__index">01</span>
+          <h3>Discover</h3>
+          <p>Browse people, communities, and activity without a room-first feed.</p>
+        </article>
+        <article class="capability">
+          <span class="capability__index">02</span>
+          <h3>Circles</h3>
+          <p>Create or join communities, review members, and follow shared activity.</p>
+        </article>
+        <article class="capability">
+          <span class="capability__index">03</span>
+          <h3>Messages</h3>
+          <p>Use direct, Circle, and system conversations from a unified inbox.</p>
+        </article>
+        <article class="capability">
+          <span class="capability__index">04</span>
+          <h3>Me</h3>
+          <p>Manage your profile, interests, relationships, account, and privacy.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="realtime-band" aria-labelledby="realtime-title">
+      <div class="realtime-band__inner">
+        <div>
+          <p class="section-kicker">Realtime when it adds value</p>
+          <h2 class="section-title" id="realtime-title">Discussion is connected to context.</h2>
+          <p class="section-copy">Realtime Discussion supports an Activity, Circle, or Profile. It is an optional way to participate, not the center of the product.</p>
+        </div>
+        <ul class="realtime-notes">
+          <li>Join, leave, and reconnect with clear connection state.</li>
+          <li>See participants and manage speaking permission.</li>
+          <li>Use text messages, mute, remove, and report tools.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="trust-band" id="safety" aria-labelledby="safety-title">
+      <div class="trust-band__inner">
+        <div>
+          <p class="section-kicker">Built with boundaries</p>
+          <h2 class="section-title" id="safety-title">Control stays visible.</h2>
+          <p class="section-copy">Account settings, moderation actions, and privacy choices live inside the core experience instead of being hidden behind decoration.</p>
+        </div>
+        <div class="trust-points">
+          <div class="trust-point">
+            <span class="trust-point__mark" aria-hidden="true">&#8203;</span>
+            <div><strong>Community controls</strong><p>Block, report, mute, remove, and leave when a space is not right for you.</p></div>
+          </div>
+          <div class="trust-point">
+            <span class="trust-point__mark" aria-hidden="true">&#8203;</span>
+            <div><strong>Account ownership</strong><p>Edit your profile, manage permissions, and request account deletion from settings.</p></div>
+          </div>
+          <div class="trust-point">
+            <span class="trust-point__mark" aria-hidden="true">&#8203;</span>
+            <div><strong>Focused first release</strong><p>Discovery, communities, conversations, and profiles stay at the center of the experience.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div>
+        <div class="footer-brand">Yeedo</div>
+        <small>&copy; 2026 Yeedo. All rights reserved.</small>
+      </div>
+      <nav class="footer-links" aria-label="Legal and support">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-use.html">Terms of Use</a>
+        <a href="mailto:support@yeedo.app">Support</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
